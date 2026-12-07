@@ -635,11 +635,20 @@ module pole_hole() {
 
 // Structure to hold the microscope pole on the side of the outer frame
 module pole_bracket() {
-    translate([0,0,structure_height]) pole_top_socket();
-    pole_bottom_socket();
-    // Back brace
-    translate([-metriccano_unit/2,0,0])
-        cube([metriccano_unit,pole_standoff_y,structure_height]);
+    difference() {
+        union() {
+                translate([0,0,structure_height]) pole_top_socket();
+                pole_bottom_socket();
+                // Back brace
+                translate([-metriccano_unit/2,0,0])
+                    cube([metriccano_unit,pole_standoff_y,structure_height]);
+        }
+        // Two screw access holes
+        translate([0,metriccano_unit*1.25,metriccano_unit*1.5])
+            rotate([0,90,0]) metriccano_screw_hole();
+        translate([0,metriccano_unit*1.25,metriccano_unit*5.5])
+            rotate([0,90,0]) metriccano_screw_hole();
+    }
 }
 
 // This attaches to the base and covers the hole in the bottom of the pole bracket
@@ -664,7 +673,7 @@ module pika_xy_table() union() {
                 rotate([0,0,90]) driver_rear_mount();
             // Piece of bracing on the same side as the Y Axis Driver motor
             translate([-metriccano_unit/2,3.5*metriccano_unit,0])
-                rotate([0,0,90]) driver_rear_mount(holed=false);
+                rotate([0,0,90]) driver_rear_mount(holed=true);
             // Piece of bracing on the same side as the X Axis Driver flexures
             translate([outer_wall_x+metriccano_unit/2,outer_wall_y-3.5*metriccano_unit,0])
                 rotate([0,0,90]) driver_rear_mount(holed=false);
